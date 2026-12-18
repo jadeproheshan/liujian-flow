@@ -137,7 +137,7 @@ async function receive(event: MessageEvent) {
   }
   if (msg.event === "load") {
     ready.value = true;
-    if (props.doc.importing && !msg.error) {
+    if (props.doc.importing && !msg.error && !msg.message?.error) {
       try {
         const result = await api("docs/import", "POST", {
           title: props.doc.title,

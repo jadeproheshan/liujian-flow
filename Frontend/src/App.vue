@@ -2,6 +2,25 @@
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { ElMessage, ElMessageBox } from "element-plus";
 const clipboard = navigator.clipboard;
+const subSearch = ref(""),
+  subPage = ref(1);
+const subRows = computed<Row[]>(() => {
+  const source: Row[] =
+    dialog.value === "文件夹管理"
+      ? folders.value
+      : dialog.value === "版本历史"
+        ? details.value.versions
+        : details.value.members;
+  return (source || []).filter((item) =>
+    [item.name, item.username, item.versionNumber]
+      .join(" ")
+      .toLowerCase()
+      .includes(subSearch.value.trim().toLowerCase()),
+  );
+});
+const subVisible = computed(() =>
+  subRows.value.slice((subPage.value - 1) * 6, subPage.value * 6),
+);
 import Canvas from "./Canvas.vue";
 import { api, report, ask, confirmAction, date } from "./api";
 type Row = Record<string, any>;
@@ -34,7 +53,7 @@ const title = ref(""),
   dest = ref<number>(),
   file = ref<HTMLInputElement>(),
   accessError = ref("");
-window.addEventListener("hashchange",()=>location.reload());
+window.addEventListener("hashchange", () => location.reload());
 const token = location.hash.startsWith("#/s/") ? location.hash.slice(4) : "";
 let timer: number;
 const labels: Record<string, string> = {
@@ -113,6 +132,19 @@ const filtered = computed(() => {
 });
 const visible = computed(() =>
   filtered.value.slice((page.value - 1) * 10, page.value * 10),
+);
+watch(dialog, () => {
+  subSearch.value = "";
+  subPage.value = 1;
+});
+watch(subSearch, () => (subPage.value = 1));
+watch(
+  subRows,
+  () =>
+    (subPage.value = Math.min(
+      subPage.value,
+      Math.max(1, Math.ceil(subRows.value.length / 6)),
+    )),
 );
 watch([search, range, folder, actor, target], () => (page.value = 1));
 async function run(work: () => Promise<unknown>) {
@@ -401,8 +433,9 @@ async function userAction(row: Row, action: string) {
         </button>
       </template>
       <div class="push"></div>
-      <strong>{{ me.username }}</strong
-      ><small>{{ me.role === "Admin" ? "系统管理员" : "注册用户" }}</small>
+      <strong>{{ me.username }}</strong><small>{{
+        me.role === "Admin" ? "系统管理员" : "注册用户"
+      }}</small>
       <button
         @click="
           old = newPass = '';
@@ -680,7 +713,10 @@ async function userAction(row: Row, action: string) {
         :disabled="!old || newPass.length < 6"
         @click="
           run(async () => {
-            await api('password', 'POST', { oldPassword: old, password: newPass });
+            await api('password', 'POST', {
+              oldPassword: old,
+              password: newPass,
+            });
             expired();
           })
         "
@@ -724,6 +760,27 @@ async function userAction(row: Row, action: string) {
           >确认</el-button
         ></template
       >
+      <template v-if="['文件夹管理', '版本历史', '分享'].includes(dialog)">
+        <el-input
+          v-model="subSearch"
+          clearable
+          :placeholder="
+            dialog === '版本历史'
+              ? '搜索版本号或保存人'
+              : dialog === '分享'
+                ? '搜索协作者'
+                : '搜索文件夹'
+          "
+        />
+        <el-pagination
+          v-if="subRows.length > 6"
+          v-model:current-page="subPage"
+          layout="prev,pager,next"
+          :total="subRows.length"
+          :page-size="6"
+        />
+        <p v-if="subSearch && !subRows.length">没有匹配的记录</p></template
+      >
       <template v-if="dialog === '文件夹管理'">
         <el-button
           @click="
@@ -735,7 +792,7 @@ async function userAction(row: Row, action: string) {
           >新建文件夹</el-button
         >
         <p v-if="!folders.length">暂无文件夹，可在这里新建。</p>
-        <div class="line" v-for="item in folders" :key="item.id">
+        <div class="line" v-for="item in subVisible" :key="item.id">
           {{ item.name }}
           <div class="push"></div>
           <el-button
@@ -759,6 +816,7 @@ async function userAction(row: Row, action: string) {
               run(async () => {
                 await confirmAction('删除文件夹后，图将移到根目录。');
                 await api('folders/' + item.id, 'DELETE');
+                if (folder === item.id) folder = undefined;
                 await load();
               })
             "
@@ -767,11 +825,7 @@ async function userAction(row: Row, action: string) {
         </div></template
       >
       <template v-if="dialog === '版本历史'">
-        <div
-          class="line"
-          v-for="item in details.versions"
-          :key="item.versionNumber"
-        >
+        <div class="line" v-for="item in subVisible" :key="item.versionNumber">
           第 {{ item.versionNumber }} 版 · {{ item.username }} ·
           {{ date(item.createdAt) }}
           <div class="push"></div>
@@ -807,7 +861,12 @@ async function userAction(row: Row, action: string) {
           <el-button
             @click="
               run(async () => {
-                if(!clipboard){await ElMessageBox.prompt('请手动复制访问地址','分享链接',{inputValue:link});return}
+                if (!clipboard) {
+                  await ElMessageBox.prompt('请手动复制访问地址', '分享链接', {
+                    inputValue: link,
+                  });
+                  return;
+                }
                 await clipboard.writeText(link);
                 ElMessage.success('已复制');
               })
@@ -862,7 +921,7 @@ async function userAction(row: Row, action: string) {
           >
         </div>
         <p v-if="!details.members.length">尚未添加协作者</p>
-        <div class="line" v-for="item in details.members" :key="item.username">
+        <div class="line" v-for="item in subVisible" :key="item.username">
           {{ item.username }} ·
           {{ item.accessLevel === "Edit" ? "编辑" : "查看" }}
           <div class="push"></div>
