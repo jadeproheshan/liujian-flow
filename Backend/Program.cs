@@ -11,6 +11,25 @@ services.AddScoped<ISharingRepository,SharingRepository>();
 services.AddScoped<IAuditRepository,AuditRepository>();
 services.AddSingleton<IPasswordHasher,Passwords>();
 services.AddSingleton<ISessionStore,MemorySessions>();
+builder.Logging.SetMinimumLevel(LogLevel.Warning);
+services.AddScoped<CurrentUser>();
+services.AddScoped<AccountService>();
+services.AddScoped<AuthorizationService>();
+services.AddScoped<DiagramService>();
+services.AddScoped<SharingService>();
+services.AddScoped<FolderService>();
+services.AddScoped<AuditService>();
+services.AddHostedService<Cleanup>();
+services.AddControllers(options=>options.Filters.Add<TransactionFilter>())
+    .AddJsonOptions(options=>options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter(null,false)))
+    .ConfigureApiBehaviorOptions(options=>options.InvalidModelStateResponseFactory=_=>new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(new{message="输入格式不正确"}));
 var app=builder.Build();
 await Seed.Initialize(app.Services);
+app.UseDefaultFiles();
+app.UseStaticFiles();
+var editor=Path.GetFullPath("../ThirdParty/drawio/src/main/webapp",app.Environment.ContentRootPath);
+app.UseStaticFiles(new StaticFileOptions{RequestPath="/draw",FileProvider=new Microsoft.Extensions.FileProviders.PhysicalFileProvider(editor),ServeUnknownFileTypes=true});
+app.UseRouting();
+app.UseMiddleware<Gateway>();
+app.MapControllers();
 app.Run();
