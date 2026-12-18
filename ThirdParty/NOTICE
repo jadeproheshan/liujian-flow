@@ -1,0 +1,9 @@
+Flow Lab / 流笺 - Third-party notices
+
+draw.io 33.0.3
+Copyright (c) 2006-2020, JGraph Holdings Ltd
+Copyright (c) 2006-2020, draw.io AG
+Source: https://github.com/jgraph/drawio/tree/v33.0.3
+Apache License 2.0. All original notices, including individual file credits and additional asset conditions, are retained in ThirdParty/drawio. No upstream NOTICE file was present at the root of this release. This notice was prepared by the integrating project.
+
+For bundled web dependencies see Docs/Notices and Docs/第三方.md.
