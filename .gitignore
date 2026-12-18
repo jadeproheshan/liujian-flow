@@ -1,0 +1,8 @@
+bin/
+obj/
+node_modules/
+Backend/wwwroot/
+ThirdParty/drawio/
+.DS_Store
+.env
+*.user
