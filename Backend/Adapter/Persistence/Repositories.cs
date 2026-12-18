@@ -22,6 +22,7 @@ public class DiagramRepository(AppDbContext db):IDiagramRepository
     public void Add(Diagram doc)=>db.Add(doc);
     public void Remove(Diagram doc)=>db.Remove(doc);
     public void Append(Snapshot snapshot)=>db.Add(snapshot);
+    public async Task Trim(int id,int last)=>await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM diagram_versions WHERE diagram_id={id} AND version_number<={last}");
     public async Task Clean(DateTime cutoff)=>await db.Database.ExecuteSqlInterpolatedAsync($"DELETE FROM diagrams WHERE deleted_at <= {cutoff}");
     // 管理端和用户列表只投影元数据，不把 XML 发送给服务端。
     public IQueryable<Summary> List()=>db.Database.SqlQueryRaw<Summary>("""
