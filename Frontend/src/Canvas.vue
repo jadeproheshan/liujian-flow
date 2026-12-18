@@ -11,7 +11,7 @@ const dirty = ref(false),
 const version = ref(props.doc.currentVersion);
 const edit = props.doc.editable;
 const editorUrl =
-  "/draw/index.html?embed=1&proto=json&offline=1&local=1&lang=zh&ui=kennedy&spin=1&noExitBtn=1&saveAndExit=0&noSaveBtn=1&plugins=0&libraries=0&math=0&stealth=1&noSplash=1";
+  "/draw/index.html?pwa=0&embed=1&proto=json&offline=1&local=1&lang=zh&ui=kennedy&spin=1&noExitBtn=1&saveAndExit=0&noSaveBtn=1&plugins=0&libraries=0&math=0&stealth=1&noSplash=1";
 function send(data: object) {
   frame.value?.contentWindow?.postMessage(
     JSON.stringify(data),
@@ -219,7 +219,7 @@ function full() {
     <iframe
       ref="frame"
       title="流程图画布"
-      :src="edit ? editorUrl : '/view.html'"
+      :src="edit ? editorUrl : '/view.html?pwa=0'"
       @load="loaded"
     ></iframe>
   </div>

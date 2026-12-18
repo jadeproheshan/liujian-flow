@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from "vue";
-import { ElMessage } from "element-plus";
+import { ElMessage, ElMessageBox } from "element-plus";
 const clipboard = navigator.clipboard;
 import Canvas from "./Canvas.vue";
 import { api, report, ask, confirmAction, date } from "./api";
@@ -34,6 +34,7 @@ const title = ref(""),
   dest = ref<number>(),
   file = ref<HTMLInputElement>(),
   accessError = ref("");
+window.addEventListener("hashchange",()=>location.reload());
 const token = location.hash.startsWith("#/s/") ? location.hash.slice(4) : "";
 let timer: number;
 const labels: Record<string, string> = {
@@ -679,7 +680,7 @@ async function userAction(row: Row, action: string) {
         :disabled="!old || newPass.length < 6"
         @click="
           run(async () => {
-            await api('password', 'POST', { username: old, password: newPass });
+            await api('password', 'POST', { oldPassword: old, password: newPass });
             expired();
           })
         "
@@ -806,6 +807,7 @@ async function userAction(row: Row, action: string) {
           <el-button
             @click="
               run(async () => {
+                if(!clipboard){await ElMessageBox.prompt('请手动复制访问地址','分享链接',{inputValue:link});return}
                 await clipboard.writeText(link);
                 ElMessage.success('已复制');
               })

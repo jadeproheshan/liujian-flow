@@ -1,5 +1,6 @@
 namespace Flow;
 
+public record PasswordChange(string OldPassword, string Password);
 public record Credentials(string Username, string Password);
 public record UserChange(bool? Enabled, string? Password, RoleType? Role);
 public class AccountService(IAccountRepository accounts, IAuthorizationRepository roles, IPasswordHasher passwords, ISessionStore sessions, CurrentUser current)

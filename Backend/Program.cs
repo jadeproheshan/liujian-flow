@@ -25,6 +25,12 @@ services.AddControllers(options => options.Filters.Add<TransactionFilter>())
     .ConfigureApiBehaviorOptions(options => options.InvalidModelStateResponseFactory = _ => new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(new { message = "输入格式不正确" }));
 var app = builder.Build();
 await Seed.Initialize(app.Services);
+app.Use(async (context,next) =>
+{
+    context.Response.Headers["Content-Security-Policy"]="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob:; frame-ancestors 'self'; form-action 'self'";
+    context.Response.Headers["Referrer-Policy"]="no-referrer";
+    await next();
+});
 app.UseDefaultFiles();
 app.UseStaticFiles();
 var editor = Path.GetFullPath("../ThirdParty/drawio/src/main/webapp", app.Environment.ContentRootPath);
