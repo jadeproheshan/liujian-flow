@@ -1,4 +1,5 @@
 namespace Flow;
+
 public interface ISessionStore
 {
     string Start(int id);
@@ -9,5 +10,5 @@ public interface ISessionStore
 public interface IPasswordHasher
 {
     string Hash(string password);
-    bool Matches(string hash,string password);
+    bool Matches(string hash, string password);
 }

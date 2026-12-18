@@ -1,0 +1,211 @@
+:root {
+  font:
+    14px/1.6 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    sans-serif;
+  color: #182539;
+  --el-color-primary: #14665b;
+  --el-color-primary-light-3: #408a7a;
+  --el-color-primary-light-9: #e4f4ef;
+  --el-border-radius-base: 8px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f8fa;
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+h3 {
+  margin: 24px 0 12px;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+.login {
+  background-color: #f1f6f4;
+  background-image: radial-gradient(#becfc9 0.85px, transparent 0.85px);
+  background-size: 18px 18px;
+}
+form {
+  width: 392px;
+  background: white;
+  border: 1px solid #dfe8e5;
+  border-radius: 20px;
+  box-shadow: 0 18px 50px #1849380f;
+  padding: 40px;
+}
+form h1 {
+  margin: 32px 0 18px;
+}
+label {
+  display: block;
+  margin: 15px 0 6px;
+}
+form .el-button,
+form .el-input {
+  width: 100%;
+  height: 42px;
+}
+form .el-button {
+  margin: 24px 0 14px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #144e48;
+}
+.brand i {
+  display: grid;
+  place-items: center;
+  background: #14665b;
+  color: white;
+  font: 700 26px/1 sans-serif;
+  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+}
+small,
+p,
+header span:not(.el-button span) {
+  color: #68798a;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 212px 1fr;
+  min-height: 100vh;
+}
+aside {
+  background: white;
+  border-right: 1px solid #e2e8ea;
+  padding: 26px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+aside .brand,
+aside strong,
+aside small {
+  margin: 0 12px;
+}
+aside small {
+  margin-top: 26px;
+  margin-bottom: 6px;
+}
+aside strong + small {
+  margin-top: 0;
+}
+aside button {
+  text-align: left;
+  padding: 10px 14px;
+  color: #455464;
+  border: none;
+  background: none;
+  border-radius: 8px;
+}
+aside button.selected,
+aside button:hover {
+  background: #e4f3ef;
+  color: #116155;
+  font-weight: 600;
+}
+.push {
+  flex: 1;
+}
+main {
+  min-width: 0;
+  padding: 38px 4vw;
+}
+header,
+.filters,
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.filters {
+  margin: 28px 0 16px;
+  flex-wrap: wrap;
+}
+.filters .el-input {
+  max-width: 210px;
+}
+.filters .el-select {
+  width: 150px;
+}
+.filters .el-date-editor {
+  max-width: 280px;
+}
+.el-table {
+  border-radius: 12px;
+  border: 1px solid #e1e7ea;
+  --el-table-header-bg-color: #f9fbfc;
+  --el-table-header-text-color: #5a6a78;
+  --el-table-row-hover-bg-color: #f0faf7;
+}
+.el-table .el-table__cell {
+  padding: 14px 0;
+}
+.el-table .cell {
+  padding: 0 18px;
+}
+.el-table .el-dropdown {
+  margin-left: 14px;
+  vertical-align: middle;
+}
+.el-pagination {
+  justify-content: flex-end;
+  margin: 18px 0;
+}
+.el-dialog {
+  padding: 24px;
+  border-radius: 16px;
+}
+.el-dialog__body {
+  max-height: 65vh;
+  overflow: auto;
+}
+.el-dialog__body > * {
+  margin-bottom: 12px;
+}
+.line {
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f2;
+}
+.canvas {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.canvas header {
+  padding: 10px 20px;
+  background: white;
+  border-bottom: 1px solid #dfe5e8;
+}
+iframe {
+  border: 0;
+  flex: 1;
+  width: 100%;
+  background: white;
+}
+.el-button + .el-button {
+  margin-left: 0;
+}
