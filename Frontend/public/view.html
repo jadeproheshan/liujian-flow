@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><base href="/draw/">
+<style>body{margin:0}#graph{width:100vw;height:100vh;overflow:hidden}</style>
+<div id="graph"></div>
+<script>window.DRAWIO_BASE_URL=location.origin+'/draw';window.DRAWIO_VIEWER_URL=location.origin+'/draw';window.mxBasePath='/draw/mxgraph';window.urlParams={lang:'zh',offline:'1'}</script>
+<script src="js/viewer-static.min.js"></script>
+<script>
+window.addEventListener('message',event=>{
+ if(event.source!==parent||event.origin!==location.origin)return;
+ const graph=document.getElementById('graph');
+ graph.setAttribute('data-mxgraph',JSON.stringify({xml:event.data,toolbar:'zoom layers pages',lightbox:false,nav:true,resize:false,fit:true,center:true,edit:null,links:'none'}));
+ GraphViewer.createViewerForElement(graph);
+},{once:true})
+document.addEventListener('click',event=>{if(event.target.closest('a'))event.preventDefault()},true)
+</script></html>
