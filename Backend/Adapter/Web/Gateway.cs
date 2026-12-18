@@ -25,7 +25,7 @@ public class Gateway(RequestDelegate next, ILogger<Gateway> logger)
         var id = int.TryParse(context.Request.RouteValues["id"]?.ToString(), out var number) ? number : (int?)null;
         try
         {
-            if (!HttpMethods.IsGet(context.Request.Method) && context.Request.Headers["X-Flow"] != "1") throw new Problem(403, "无效请求");
+            if (!HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method) && context.Request.Headers["X-Flow"] != "1") throw new Problem(403, "无效请求");
             if (sessions.Find(context.Request.Cookies["flow"]) is int actor)
                 current.Identity = accounts.Accounts.SingleOrDefault(item => item.Id == actor && item.IsEnabled);
             if (endpoint?.Metadata.GetMetadata<PublicAttribute>() == null)
